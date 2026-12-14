@@ -594,17 +594,17 @@ If you’re only authenticating your users, skip the next section and move onto 
 
 You can make sure that the GOV.UK One Login user that is currently logged in is still present by making a re-authentication request which forces that user to re-authenticate. You may wish to do this when: 
 
-* users have enabled Single Sign On (SSO) 
+* users have authenticated through a Single Sign On (SSO) service
 * scenarios which involve entering sensitive data
 
 ### Making a re-authentication request
 
-To make a reauthentication request you must make an [authorize request] (https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#make-a-request-to-the-authorize-endpoint)and provide the following additional parameters. 
+To make a reauthentication request you must make an [authorize request] (https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#make-a-request-to-the-authorize-endpoint)and provide the following additional parameters from the table below.  
 
-|Parameter name |	|Required or optional |	|Required value (for re-authentication) |
+|Parameter name |	|Required or optional|Required value (for re-authentication) |
 |---------------|--------------|-------------------------------------------------|
 |`prompt``| Required|`login`|
-|`id_token_hint`|Required|An ID token previously found for you for the user from GOV.UK One Login.  If the id_token_hint is not provided the user will not be required to re-authenticate and a successful /authorize response will be returned to you.  |
+|`id_token_hint`|Required|An ID token retrieved from GOV.UK One Login when you previously authorised the user.  If the id_token_hint is not provided the user will not be required to re-authenticate and a successful /authorize response will be returned to you.  |
 
 
 
@@ -614,8 +614,7 @@ If a `vtr` is provided in the authorize request e.g a `Cl.Cm.P2`, the authentica
 
 ### Successful re-authentication
 
-If the user successfully re-authenticates as the same user that initially logged in, you will receive an authorize success response. This will contain an authentication code and you should use this to retrieve an [updated id token] (https://docs.sign-in.service.gov.uk/how-gov-uk-one-login-works/#exchange-the-authorisation-code-for-an-id-token-and-an-access-token).
-
+If your re-authentication request confirms that the active session and the users' identity match, you will receive an authorize success response. This will contain an authentication code that you should use to retrieve an [updated id token] (https://docs.sign-in.service.gov.uk/how-gov-uk-one-login-works/#exchange-the-authorisation-code-for-an-id-token-and-an-access-token).
 ### Unsuccessful re-authentication
 
 If the user does not successfully re-authenticate, they will not be given the option to return to your service and you will not receive a response. 
