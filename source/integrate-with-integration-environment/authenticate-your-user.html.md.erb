@@ -599,9 +599,9 @@ You can make sure that the GOV.UK One Login user that is currently logged in is 
 
 ### Making a re-authentication request
 
-To make a re-authentication request you must make an [authorize request] (https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#make-a-request-to-the-authorize-endpoint)and provide the following additional parameters from the table below.  
+To make a re-authentication request you must make an [authorize request](https://docs.sign-in.service.gov.uk/integrate-with-integration-environment/authenticate-your-user/#make-a-request-to-the-authorize-endpoint) and provide the following additional parameters from the table below.  
 
-|Parameter name |	|Required or optional|Required value (for re-authentication) |
+|Parameter name	|Required or optional|Required value (for re-authentication) |
 |---------------|--------------|-------------------------------------------------|
 |`prompt`| Required|`login`|
 |`id_token_hint`|Required|An ID token retrieved from GOV.UK One Login when you previously authorised the user.  If the `id_token_hint` is not provided, the user will not be required to re-authenticate and the API will return a successful `/authorize` response.  |
